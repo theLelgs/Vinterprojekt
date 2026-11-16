@@ -8,11 +8,11 @@ StatboostMove TestMove = new(){
 };
 Move Attackmove = new(){
     Power=10,
-    Type="Electric"
+    Type="Poison"
 };
 Pokemon test = new(){
     Moves=[TestMove, Attackmove],
-    Types= ["Water", "Flying"]
+    Types= ["Steel", "Grass"]
 };
 
 int Turncount = 1;
@@ -25,6 +25,5 @@ while (test.HP!=0)
     Turncount++;
 }
 TypeHandler testing = new();
-if(testing.Test().ParseSucceeded) Console.WriteLine(testing.Test().TypeInteger);
 Console.WriteLine("Test: " + Pokemon.typeHandler.TypeEfficiency[1,2]);
 Console.ReadLine();

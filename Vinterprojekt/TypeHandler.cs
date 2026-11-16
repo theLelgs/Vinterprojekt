@@ -21,11 +21,6 @@ public class TypeHandler
         Steel = 16,
         Fairy = 17
     }
-    public (bool ParseSucceeded, int TypeInteger) Test()
-    {
-        return (Enum.TryParse("Fairy", out Type x), (int)x);
-    }
-    
     public int Parse(string type)
     {
         if (Enum.TryParse(type, out Type x))
@@ -56,6 +51,7 @@ public class TypeHandler
         {1f/2, 1f/2, 2f, 1f, 2f, 1f, 2f, 1f/2, 2f, 1f/2, 1f, 1f, 1f, 1f, 1f, 1f, 2f, 1f}, //Rock Defender
         {0f, 1f, 1f, 1f, 1f, 1f, 0f, 1f/2, 1f, 1f, 1f, 1f/2, 1f, 2f, 1f, 2f, 1f, 1f}, //Ghost Defender
         {1f, 1f/2, 1f/2, 1f/2, 1f/2, 2f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 2f, 1f, 1f, 2f}, //Dragon Defender
+        {1f, 1f, 1f, 1f, 1f, 1f, 2f, 1f, 1f, 1f, 0f, 2f, 1f, 1f/2, 1f, 1f/2, 1f, 2f}, //Dark Defender
         {1f/2, 2f, 1f, 1f, 1f/2, 1f/2, 2f, 0f, 2f, 1f/2, 1f/2, 1f/2, 1f/2, 1f, 1f/2, 1f, 1f/2, 1f/2}, //Steel Defender
         {1f, 1f, 1f, 1f, 1f, 1f, 1f/2, 2f, 1f, 1f, 1f, 1f/2, 1f, 1f, 0f, 1f/2, 2f, 1f,} //Fairy Defender
         };
