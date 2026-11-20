@@ -27,7 +27,7 @@ public class Pokemon
         {
             if (StatBoosts.TryGetValue("speed", out float x))
             {    
-                return _speed*GetStatBoost((int)x);
+                return _speed* GetStatBoost((int)x);
             }
             else
             {
@@ -45,7 +45,7 @@ public class Pokemon
         {
             if (StatBoosts.TryGetValue("defense", out float x))
             {    
-                return _defense*GetStatBoost((int)x);
+                return _defense* GetStatBoost((int)x);
             }
             else
             {
@@ -63,7 +63,7 @@ public class Pokemon
         {
             if (StatBoosts.TryGetValue("attack", out float x))
             {    
-                return _attack*GetStatBoost((int)x);
+                return _attack* GetStatBoost((int)x);
             }
             else
             {
@@ -81,7 +81,7 @@ public class Pokemon
         {
             if (StatBoosts.TryGetValue("specialdefense", out float x))
             {    
-                return _specialDefense*GetStatBoost((int)x);
+                return _specialDefense* GetStatBoost((int)x);
             }
             else
             {
@@ -98,7 +98,7 @@ public class Pokemon
         {
             if (StatBoosts.TryGetValue("specialattack", out float x))
             {    
-                return _specialAttack*GetStatBoost((int)x);
+                return _specialAttack* GetStatBoost((int)x);
             }
             else
             {
@@ -112,11 +112,11 @@ public class Pokemon
     }
     
     public Dictionary<string, float> StatBoosts = [];
-    float CalculateDMG(Move move, Pokemon attacker, Pokemon target)
+    static float CalculateDMG(Move move, Pokemon attacker, Pokemon target)
     {
         float DmgToDeal;
         if(move.IsSpecial) DmgToDeal=move.Power*attacker.SpecialAttack/target.SpecialDefense; else DmgToDeal=move.Power*attacker.Attack/target.Defense;
-        DmgToDeal*=CalculateTypeBonus(target, move);
+        DmgToDeal*= CalculateTypeBonus(target, move);
         Console.WriteLine(DmgToDeal);
         return DmgToDeal;
     }
@@ -124,10 +124,9 @@ public class Pokemon
     {
         if(move.Power!=0)
         {
-            target.HP-=CalculateDMG(move, this, target);
+            target.HP-= CalculateDMG(move, this, target);
         }
         else if(move.GetType().ToString()=="StatboostMove")
-
         {
             StatboostMove temp = (StatboostMove)move;
             Console.WriteLine("STATBOOSTMOVE");   
@@ -138,8 +137,7 @@ public class Pokemon
                 {
                     StatBoosts[stat]+=temp.StatboostPairings[stat];
                 }
-            }
-            
+            }            
         }
         else
         {
@@ -147,7 +145,7 @@ public class Pokemon
         }
         move.PP--;
     }
-    float GetStatBoost(int boostIndex)
+    static float GetStatBoost(int boostIndex)
     {
         float[] StatModifiers = [1f/4, 2f/7, 1f/3, 2f/5, 1f/2, 2f/3, 1f, 3f/2, 2f, 5f/2, 3f, 7f/2, 4f];
         float Modifier = StatModifiers[Math.Clamp(boostIndex,-6,6)+6];
@@ -163,7 +161,7 @@ public class Pokemon
         Console.WriteLine($"Special Attack: {SpecialAttack}");
         Console.WriteLine($"Special Defense: {SpecialDefense}\n");
     }
-    float CalculateTypeBonus(Pokemon target, Move move)
+    static float CalculateTypeBonus(Pokemon target, Move move)
     {
         float BaseMult = 1;
         foreach (string type in target.Types)

@@ -1,5 +1,13 @@
+using PokeApiNet;
+
 public class TypeHandler
 {
+    public TypeHandler()
+    {   
+       
+    }
+
+
     public enum Type
     {
         Normal = 0,
@@ -32,8 +40,7 @@ public class TypeHandler
             return -1;
         }
     }
-
-    //THIS IS GOING TO BE HORRIBLE, I'D LIKE FOR THIS TO BE FROM A DATABASE BUT I DIDN'T FIND ONE!
+    //TEMPORARY; SWAP TO POKEAPI.CO LATER
     public float[,] TypeEfficiency = {
         // {X = Attacker, Y = Defender}
         {1f, 1f, 1f, 1f, 1f, 1f, 2, 1f, 1f, 1f, 1f, 1f, 1f, 0, 1f, 1f, 1f, 1f}, //Normal Defender 

@@ -2,28 +2,40 @@
 //Going to read pokemons stats/moves learned from textfile/database
 //Raylib to visualise the game
 
+using PokeApiNet;
+
+
+
+
+
+
+
 StatboostMove TestMove = new(){
     Power=0,
-    StatboostPairings=new Dictionary<string, int>(){{"attack", 1}}
+    StatboostPairings=new Dictionary<string, int>(){{"attack", 1}},
+    MaxPP=2,
+    PP=2,
+    Name="Stat Boost"
 };
-Move Attackmove = new(){
+Move AttackMove = new(){
     Power=10,
-    Type="Poison"
+    Type="Normal",
+    MaxPP=10,
+    PP=10,
+    Name="Scratch"
 };
 Pokemon test = new(){
-    Moves=[TestMove, Attackmove],
-    Types= ["Steel", "Grass"]
+    Moves=[TestMove, AttackMove],
+    Types= ["Normal"]
 };
+List<Pokemon> playerTeam = [test];
 
-int Turncount = 1;
-test.GetStats();
-while (test.HP!=0)
+Pokemon test2 = new()
 {
-    Console.WriteLine("Turn: "+ Turncount);
-    test.UseMove(test.Moves[Random.Shared.Next(2)], test);
-    test.GetStats();
-    Turncount++;
-}
-TypeHandler testing = new();
-Console.WriteLine("Test: " + Pokemon.typeHandler.TypeEfficiency[1,2]);
+    Moves=[TestMove, AttackMove],
+    Types=["Normal"]
+};
+List<Pokemon> trainerTeam = [test2];
+BattleHandler.StartBattle(playerTeam, trainerTeam);
 Console.ReadLine();
+
