@@ -3,6 +3,7 @@ public class Pokemon
     public static TypeHandler typeHandler = new();
     public List<Move> Moves = [];
     public string[] Types;
+    public string Name;
     float _maxHP = 100;
     float _hp = 100;
     float _speed = 100;

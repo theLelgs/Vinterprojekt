@@ -4,7 +4,7 @@
 
 using PokeApiNet;
 
-
+await ApiHandler.Test();
 
 
 

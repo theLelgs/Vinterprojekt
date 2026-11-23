@@ -2,12 +2,6 @@ using PokeApiNet;
 
 public class TypeHandler
 {
-    public TypeHandler()
-    {   
-       
-    }
-
-
     public enum Type
     {
         Normal = 0,
