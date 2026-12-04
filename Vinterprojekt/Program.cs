@@ -4,7 +4,7 @@
 
 using PokeApiNet;
 
-await ApiHandler.Test();
+// await ApiHandler.Test();
 
 
 
@@ -24,18 +24,23 @@ Move AttackMove = new(){
     PP=10,
     Name="Scratch"
 };
-Pokemon test = new(){
-    Moves=[TestMove, AttackMove],
-    Types= ["Normal"]
-};
-List<Pokemon> playerTeam = [test];
+// Pokemon test = new(){
+//     Moves=[TestMove, AttackMove],
+//     Types= ["Normal"]
+// };
 
+// List<Pokemon> playerTeam = [test];
+
+
+List<Pokemon> playerTeam = [ApiHandler.MakePokemon("pikachu").Result];
+await ApiHandler.EfficiencyAPI("ground", playerTeam[0]);
+Console.WriteLine("Test!");
 Pokemon test2 = new()
 {
     Moves=[TestMove, AttackMove],
     Types=["Normal"]
 };
 List<Pokemon> trainerTeam = [test2];
-BattleHandler.StartBattle(playerTeam, trainerTeam);
+BattleHandler.StartBattle(playerTeam, playerTeam);
 Console.ReadLine();
 

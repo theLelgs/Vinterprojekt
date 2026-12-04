@@ -4,24 +4,24 @@ public class TypeHandler
 {
     public enum Type
     {
-        Normal = 0,
-        Fire = 1,
-        Water = 2,
-        Electric = 3,
-        Grass = 4,
-        Ice = 5,
-        Fighting = 6,
-        Poison = 7,
-        Ground = 8,
-        Flying = 9,
-        Psychic = 10,
-        Bug = 11,
-        Rock = 12,
-        Ghost = 13, 
-        Dragon = 14,
-        Dark = 15, 
-        Steel = 16,
-        Fairy = 17
+        normal = 0,
+        fire = 1,
+        water = 2,
+        electric = 3,
+        grass = 4,
+        ice = 5,
+        fighting = 6,
+        poison = 7,
+        ground = 8,
+        flying = 9,
+        psychic = 10,
+        bug = 11,
+        rock = 12,
+        ghost = 13, 
+        dragon = 14,
+        dark = 15, 
+        steel = 16,
+        fairy = 17
     }
     public int Parse(string type)
     {
@@ -56,4 +56,5 @@ public class TypeHandler
         {1f/2, 2f, 1f, 1f, 1f/2, 1f/2, 2f, 0f, 2f, 1f/2, 1f/2, 1f/2, 1f/2, 1f, 1f/2, 1f, 1f/2, 1f/2}, //Steel Defender
         {1f, 1f, 1f, 1f, 1f, 1f, 1f/2, 2f, 1f, 1f, 1f, 1f/2, 1f, 1f, 0f, 1f/2, 2f, 1f,} //Fairy Defender
         };
+    
 }

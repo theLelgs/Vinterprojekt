@@ -6,9 +6,9 @@ public class Move
     }
     public required string Name;
     public string Type;
-    public int Power;
+    public int? Power;
     public int MaxPP;
-    public int _PP;
+    int _PP;
     public int PP 
     { 
         get
@@ -17,8 +17,8 @@ public class Move
         }
         set
         {
-            _PP=Math.Max(0, value);
+            _PP=Math.Clamp(0, value, MaxPP);
         } 
     }
-    public bool IsSpecial;
+    public string MoveVariant;
 }

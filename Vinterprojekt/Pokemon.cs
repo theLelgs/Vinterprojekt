@@ -115,9 +115,10 @@ public class Pokemon
     public Dictionary<string, float> StatBoosts = [];
     static float CalculateDMG(Move move, Pokemon attacker, Pokemon target)
     {
-        float DmgToDeal;
-        if(move.IsSpecial) DmgToDeal=move.Power*attacker.SpecialAttack/target.SpecialDefense; else DmgToDeal=move.Power*attacker.Attack/target.Defense;
-        DmgToDeal*= CalculateTypeBonus(target, move);
+        float DmgToDeal = 0;
+        if(move.MoveVariant=="special") DmgToDeal= (float)(move.Power*attacker.SpecialAttack/target.SpecialDefense); else if(move.MoveVariant=="physical") DmgToDeal= (float)(move.Power*attacker.Attack/target.Defense);
+        DmgToDeal*= ApiHandler.EfficiencyAPI(move.Type, target).Result;
+                // DmgToDeal*= CalculateTypeBonus(target, move);
         Console.WriteLine(DmgToDeal);
         return DmgToDeal;
     }
@@ -152,7 +153,7 @@ public class Pokemon
         float Modifier = StatModifiers[Math.Clamp(boostIndex,-6,6)+6];
         return Modifier;
     }
-    public void GetStats()
+    public void GetInfo()
     {
         Console.WriteLine($"MaxHP: {_maxHP}");
         Console.WriteLine($"HP: {HP}");
@@ -161,6 +162,13 @@ public class Pokemon
         Console.WriteLine($"Defense: {Defense}");
         Console.WriteLine($"Special Attack: {SpecialAttack}");
         Console.WriteLine($"Special Defense: {SpecialDefense}\n");
+        Console.WriteLine("Moves: \n");
+        Console.WriteLine("Types: ");
+        foreach (string type in Types)
+        {
+            Console.WriteLine(type);
+        }
+        
     }
     static float CalculateTypeBonus(Pokemon target, Move move)
     {
@@ -171,5 +179,17 @@ public class Pokemon
         }
         Console.WriteLine("Effectiveness: " + BaseMult);
         return BaseMult;
+    }
+    public void GetMoveInfo()
+    {
+        foreach(Move move in Moves)
+        {
+            Console.WriteLine(move.Name+":");
+            Console.WriteLine($"Power: {move.Power}");
+            Console.WriteLine($"MaxPP: {move.MaxPP}");
+            Console.WriteLine($"PP: {move.PP}");
+            Console.WriteLine($"Type: {move.Type}");
+            Console.WriteLine($"IsSpecial: {move.MoveVariant}\n");
+        }
     }
 }

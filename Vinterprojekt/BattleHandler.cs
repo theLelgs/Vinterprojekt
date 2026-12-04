@@ -4,6 +4,7 @@ public class BattleHandler
     {
         Pokemon PlayerOnFieldPokemon = playerTeam[0];
         Pokemon TrainerOnFieldPokemon = trainerTeam[0];
+        TrainerOnFieldPokemon.GetMoveInfo();
         int Turncount=0;
         while(true)
         {
@@ -14,13 +15,13 @@ public class BattleHandler
             {
                 PlayerTurn(PlayerOnFieldPokemon, TrainerOnFieldPokemon);
                 if(BattleEnded(PlayerOnFieldPokemon, TrainerOnFieldPokemon)) break;
-                Console.WriteLine("AI turn!");
-                AITurn(PlayerOnFieldPokemon, TrainerOnFieldPokemon);
+                // Console.WriteLine("AI turn!");
+                // AITurn(PlayerOnFieldPokemon, TrainerOnFieldPokemon);
             }
             else
             {
-                Console.WriteLine("AI turn!");
-                AITurn(PlayerOnFieldPokemon, TrainerOnFieldPokemon);
+                // Console.WriteLine("AI turn!");
+                // AITurn(PlayerOnFieldPokemon, TrainerOnFieldPokemon);
                 if(BattleEnded(PlayerOnFieldPokemon, TrainerOnFieldPokemon)) break;
                 PlayerTurn(PlayerOnFieldPokemon, TrainerOnFieldPokemon);
             }
@@ -29,7 +30,7 @@ public class BattleHandler
     static void PlayerTurn(Pokemon playerPokemon, Pokemon trainerPokemon)
     {
         Console.WriteLine("Player pokemon: ");
-        playerPokemon.GetStats();
+        playerPokemon.GetInfo();
         Console.WriteLine("Player turn!\nAvailable moves:");
         Dictionary<Move, Action> moves = [];
         foreach (Move move in playerPokemon.Moves)
@@ -62,7 +63,7 @@ public class BattleHandler
     static void AITurn(Pokemon playerPokemon, Pokemon trainerPokemon)
     {
         Console.WriteLine("Trainer pokemon: ");
-        trainerPokemon.GetStats();
+        trainerPokemon.GetInfo();
         List<Move> AvailableMoves = HasPP(trainerPokemon);
         if(AvailableMoves.Count!=0)
         {
